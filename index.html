@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Babydoll</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #fff0f3; /* Light Pinterest Pink */
+            background-image: radial-gradient(#ffb6c1 0.5px, transparent 0.5px);
+            background-size: 20px 20px; /* Cute dot pattern */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            width: 85%;
+            max-width: 350px;
+            padding: 2rem;
+            border-radius: 40px;
+            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.2);
+            border: 4px solid #ffccd5;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            font-family: 'Cherry Bomb One', cursive;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #594d5b;
+            font-size: 1.1rem;
+            line-height: 1.4;
+        }
+
+        .gif-space {
+            width: 100%;
+            height: 150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .gif-space img {
+            max-height: 100%;
+            border-radius: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-top: 25px;
+            height: 120px; /* Space for jumping button */
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s ease;
+            width: 80%;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        #noBtn {
+            background-color: #ffccd5;
+            color: #ff4d6d;
+            position: absolute; /* Needed for the jumping effect */
+            bottom: 40px;
+        }
+
+        .hidden { display: none; }
+
+        /* Success screen styles */
+        #celebration img.main-pic {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid #ff4d6d;
+            margin: 15px 0;
+        }
+
+        .cat-gif {
+            width: 120px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-buddy.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <div id="questionArea">
+            <div class="gif-space">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHY5ZHF4ZzR6bm94ZzR6bm94ZzR6bm94ZzR6bm94ZzR6bm94ZzR6bm94ZzR6JmR0PXNfOTYw/c76IJLufpNwSULPk77/giphy.gif" alt="Cute Cat">
+            </div>
+            <h1>Hi Jai! 💖</h1>
+            <p>Will you be my Valentine, <br><strong>Babydoll?</strong></p>
+            <div class="buttons">
+                <button id="yesBtn" onclick="showLove()">YES! 🎀</button>
+                <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">No</button>
+            </div>
+        </div>
+
+        <div id="celebration" class="hidden">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJueGZ3bmRreHpxZ3RreHpxZ3RreHpxZ3RreHpxZ3RreHpxJnB0PUExJmU9ZSZmPWcmY3Q9cw/MDJ9IbxxvDUQM/giphy.gif" class="cat-gif" alt="Dancing Cat">
+            <h1>Yay! Finally! 🥰</h1>
+            <p>We are together now, <br><strong>Babydoll!</strong></p>
+            
+            <img src ="valentines/me.jpg" alt="You" class="main-pic">
+            
+           
+        </div>
+    </div>
+
+    <script>
+        function moveButton() {
+            const noBtn = document.getElementById(`noBtn`);
+            const x = Math.random() * (window.innerWidth - 150);
+            const y = Math.random() * (window.innerHeight - 100);
+            noBtn.style.position = `fixed`;
+            noBtn.style.left = x + `px`;
+            noBtn.style.top = y + `px`;
+        }
+
+        function showLove() {
+            document.getElementById( `questionArea` ).classList.add( `hidden` );
+            document.getElementById('celebration').classList.remove( `hidden` );
+            
+            const music = document.getElementById( `bgMusic` );
+            music.play().catch(e => console.log("Music needs a click first!"));
+
+            setInterval(createHeart, 300);
+        }
+
+        function createHeart() {
+            const heart = document.createElement( `div` );
+            heart.innerHTML = [`❤️`, `💖`, `🌸`, `✨`][Math.floor(Math.random() * 4)];
+            heart.style.position = `fixed`;
+            heart.style.left = Math.random() * 100 + `vw`;
+            heart.style.top = `100vh`;
+            heart.style.fontSize = `25px`;
+            document.body.appendChild(heart);
+            
+            const animation = heart.animate([
+                { transform: `translateY(0)`, opacity: 1 },
+                { transform: `translateY(-110vh)`, opacity: 0 }
+            ], { duration: 3000 });
+            
+            animation.onfinish = () => heart.remove();
+        }
+    </script>
+</body>
+</html>
